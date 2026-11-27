@@ -1,0 +1,40 @@
+{
+  "name": "tokamak-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Production-ready Tokamak (SwiftWasm) + Tailwind CSS v4 template",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "node scripts/sync-env.mjs && npm run css:build && carton bundle --custom-index-page static/index.html",
+    "preview": "node scripts/preview.mjs",
+    "css:build": "npx @tailwindcss/cli -i Styles/global.css -o static/assets/tailwind.css --minify",
+    "type-check": "node scripts/sync-env.mjs && swift build",
+    "lint": "swiftlint lint --strict",
+    "format": "swift-format format -i -r Sources Package.swift && npx prettier --write \"**/*.{html,css,json,md}\"",
+    "prepare": "husky"
+  },
+  "lint-staged": {
+    "*.swift": [
+      "sh -c 'if command -v swift-format >/dev/null 2>&1; then swift-format format -i \"$@\"; fi' --",
+      "sh -c 'if command -v swiftlint >/dev/null 2>&1; then swiftlint lint --strict \"$@\"; fi' --"
+    ],
+    "*.{html,css,json,md}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "dotenv": "^18.0.10",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^20.5.3",
+    "@commitlint/config-conventional": "^20.5.3",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
+    "prettier": "^3.10.1",
+    "prettier-plugin-tailwindcss": "^0.8.1"
+  }
+}

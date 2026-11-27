@@ -1,0 +1,25 @@
+# Swift / Carton
+.build
+.swiftpm/
+Package.resolved
+
+# Node
+node_modules/
+
+# Environment
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Generated Assets & Code
+static/assets/tailwind.css
+Sources/App/Resources/assets/tailwind.css
+Sources/App/Config/GeneratedEnv.swift
+
+# Keep directory placeholders
+!**/.gitkeep
+
+# OS / Editor
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+{
+  "recommendations": [
+    "swiftlang.swift-vscode",
+    "bradlc.vscode-tailwindcss",
+    "esbenp.prettier-vscode"
+  ]
+}
